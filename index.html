@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Seller Central - MTR Monthly Report</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <header>
+        <div class="logo">Amazon Seller Central</div>
+        <div class="header-url">https://sellercentral.amazon.in/</div>
+    </header>
+    
+    <div class="container">
+        <div class="login-form" id="loginForm">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label for="userId">User ID</label>
+                <input type="text" id="userId" placeholder="Enter your user ID">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+            <button onclick="login()">Login</button>
+        </div>
+
+        <!-- Step-by-Step Navigation -->
+        <div class="dashboard" id="dashboard">
+            <!-- Step 1: Dashboard -->
+            <div class="step-section" id="dashboardStep">
+                <h2>Amazon Seller Central Dashboard</h2>
+                <div class="nav">
+                    <ul>
+                        <li class="active" onclick="goToStep('reportsStep')">Reports</li>
+                        <li>Orders</li>
+                        <li>Inventory</li>
+                        <li>Advertising</li>
+                    </ul>
+                </div>
+                <div class="step-navigation">
+                    <div class="step-indicator">Step 1 of 5</div>
+                    <button onclick="goToStep('reportsStep')">Next: Reports</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Reports -->
+            <div class="step-section" id="reportsStep">
+                <h2>Reports</h2>
+                <div class="nav">
+                    <ul>
+                        <li class="active" onclick="goToStep('manageTaxesStep')">Manage Taxes</li>
+                        <li>Business Reports</li>
+                        <li>Fulfillment</li>
+                        <li>Payments</li>
+                    </ul>
+                </div>
+                <div class="step-navigation">
+                    <div class="step-indicator">Step 2 of 5</div>
+                    <button onclick="goToStep('dashboardStep')">Previous</button>
+                    <button onclick="goToStep('manageTaxesStep')">Next: Manage Taxes</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Manage Taxes -->
+            <div class="step-section" id="manageTaxesStep">
+                <h2>Manage Taxes</h2>
+                <div class="nav">
+                    <ul>
+                        <li class="active" onclick="goToStep('gstReportsStep')">GST Monthly Reports</li>
+                        <li>Tax Documents</li>
+                        <li>Tax Settings</li>
+                    </ul>
+                </div>
+                <div class="step-navigation">
+                    <div class="step-indicator">Step 3 of 5</div>
+                    <button onclick="goToStep('reportsStep')">Previous</button>
+                    <button onclick="goToStep('gstReportsStep')">Next: GST Monthly Reports</button>
+                </div>
+            </div>
+
+            <!-- Step 4: GST Monthly Reports -->
+            <div class="step-section" id="gstReportsStep">
+                <h2>GST Monthly Reports</h2>
+                <div class="report-options">
+                    <label for="year">Select Year:</label>
+                    <select id="year">
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                    </select>
+                    
+                    <label for="month">Select Month:</label>
+                    <select id="month">
+                        <option value="01">January</option>
+                        <option value="02">February</option>
+                        <option value="03">March</option>
+                        <option value="04">April</option>
+                        <option value="05">May</option>
+                        <option value="06">June</option>
+                        <option value="07">July</option>
+                        <option value="08">August</option>
+                        <option value="09">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                
+                <div class="report-type-options">
+                    <button onclick="goToStep('reportTypeStep')">Generate Report</button>
+                </div>
+                
+                <div class="step-navigation">
+                    <div class="step-indicator">Step 4 of 5</div>
+                    <button onclick="goToStep('manageTaxesStep')">Previous</button>
+                </div>
+            </div>
+            
+            <!-- Step 5: Report Type Selection -->
+            <div class="step-section" id="reportTypeStep">
+                <h2>Select Report Type</h2>
+                <div class="report-type-buttons">
+                    <button onclick="downloadReport('B2B')">B2B Report</button>
+                    <button onclick="downloadReport('B2C')">B2C Report</button>
+                </div>
+                <div class="step-navigation">
+                    <div class="step-indicator">Step 5 of 5</div>
+                    <button onclick="goToStep('gstReportsStep')">Previous</button>
+                </div>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="downloadSuccess">
+                <p><strong>Success:</strong> File downloaded as CSV file.</p>
+                <p>Your MTR Monthly Report has been downloaded successfully.</p>
+                <button class="logout-btn" onclick="logout()">Logout from Amazon</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
